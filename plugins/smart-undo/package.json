@@ -1,0 +1,24 @@
+{
+  "name": "@local/smart-undo",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    "./server": {
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "scripts": {
+    "build": "bun build src/index.ts --outdir dist --target bun",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "xdg-basedir": "^5.1.0"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/node": "latest",
+    "typescript": "^5.0.0"
+  }
+}
