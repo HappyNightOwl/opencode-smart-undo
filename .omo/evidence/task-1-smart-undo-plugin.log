@@ -1,0 +1,58 @@
+=== Smart Undo Plugin Verification ===
+Date: 2026-07-05
+
+PASS: dist/index.js exists
+PASS: Plugin module loaded
+PASS: Plugin default export has server function
+PASS: Plugin has id: smart-undo
+PASS: server() returned hooks
+PASS: Hook tool.execute.before exists
+PASS: Hook tool.execute.after exists
+PASS: Hook command.execute.before exists
+
+--- Testing tool.execute.before ---
+[smart-undo] tool.execute.before: {
+  tool: "write",
+  sessionID: "test-session",
+  callID: "test-call-1",
+  args: {
+    filePath: "test.txt",
+    content: "hello",
+  },
+}
+
+--- Testing tool.execute.after ---
+[smart-undo] tool.execute.after: {
+  tool: "write",
+  sessionID: "test-session",
+  callID: "test-call-1",
+  args: {
+    filePath: "test.txt",
+    content: "hello",
+  },
+  title: "Write file",
+}
+
+--- Testing command.execute.before ---
+[smart-undo] command.execute.before: {
+  command: "help",
+  sessionID: "test-session",
+  arguments: "",
+  partsCount: 0,
+}
+
+=== All Verifications Passed ===
+
+Files verified:
+- plugins/smart-undo/package.json: exports ./server -> ./dist/index.js
+- plugins/smart-undo/tsconfig.json: target ESNext, module ESNext, moduleResolution bundler
+- plugins/smart-undo/src/index.ts: default export with server() returning Hooks
+- plugins/smart-undo/dist/index.js: built with bun build --target bun
+- .opencode/plugin/smart-undo.ts: re-exports built plugin
+
+Hook signatures verified:
+- tool.execute.before: (input: {tool, sessionID, callID}, output: {args}) => Promise<void>
+- tool.execute.after: (input: {tool, sessionID, callID, args}, output: {title, output, metadata}) => Promise<void>
+- command.execute.before: (input: {command, sessionID, arguments}, output: {parts}) => Promise<void>
+
+Used filePath field names in args (per requirements).

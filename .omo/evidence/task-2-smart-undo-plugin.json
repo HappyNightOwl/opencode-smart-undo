@@ -1,0 +1,45 @@
+{
+  "task": "Todo 2: State module (types, load/save, TTL, corruption recovery)",
+  "timestamp": "2026-07-05T00:00:00Z",
+  "testResults": {
+    "file": "src/state.test.ts",
+    "total": 15,
+    "passed": 15,
+    "failed": 0,
+    "durationMs": 48
+  },
+  "tests": [
+    "load() returns empty State when file does not exist [PASS]",
+    "save() then load() round-trips correctly [PASS]",
+    "load() recovers from corrupted JSON by renaming and returning fresh State [PASS]",
+    "load() recovers from invalid object shape [PASS]",
+    "load() removes sessions older than retentionDays [PASS]",
+    "recordOp() creates session and appends op [PASS]",
+    "recordOp() appends to existing session and updates updatedAt [PASS]",
+    "recordOp() skips WriteOp when after exceeds maxFileSize [PASS]",
+    "recordOp() skips ApplyPatchOp when total after exceeds maxFileSize [PASS]",
+    "recordOp() records EditOp regardless of size [PASS]",
+    "clearSession() removes session from state [PASS]",
+    "getSession() returns session from loaded state [PASS]",
+    "concurrent save() calls do not corrupt state file [PASS]",
+    "createStateStore() returns a StateStore instance [PASS]",
+    "default state file path uses xdgData or falls back to homedir [PASS]"
+  ],
+  "filesCreated": [
+    "plugins/smart-undo/src/state.ts",
+    "plugins/smart-undo/src/state.test.ts"
+  ],
+  "filesModified": [
+    "plugins/smart-undo/package.json"
+  ],
+  "acceptanceCriteria": {
+    "loadNonExistent": "PASS — returns { sessions: {} }",
+    "roundTrip": "PASS — save then load preserves all ops",
+    "corruptionRecovery": "PASS — renames to .corrupted-<timestamp>, returns fresh State",
+    "ttlCleanup": "PASS — 8-day-old session removed, 6-day-old session kept",
+    "sizeLimitWriteOp": "PASS — 2MB op skipped, not recorded",
+    "sizeLimitApplyPatchOp": "PASS — large patch op skipped",
+    "clearSession": "PASS — session removed, other sessions intact",
+    "concurrentSave": "PASS — 10 concurrent saves, no corruption"
+  }
+}

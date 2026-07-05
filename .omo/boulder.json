@@ -1,0 +1,77 @@
+{
+  "schema_version": 2,
+  "active_work_id": "smart-undo-plugin",
+  "works": {
+    "smart-undo-plugin": {
+      "work_id": "smart-undo-plugin",
+      "active_plan": ".omo/plans/smart-undo-plugin.md",
+      "plan_name": "smart-undo-plugin",
+      "session_ids": [
+        "codex:opencode-main",
+        "opencode:ses_0cef05ac4ffe6w4BtDdW7Kx8Za"
+      ],
+      "status": "active",
+      "worktree_path": null,
+      "session_origins": {},
+      "agent": "atlas",
+      "task_sessions": {
+        "todo:1": {
+          "task_key": "todo:1",
+          "task_label": "1",
+          "task_title": "Plugin scaffold + hook I/O verification",
+          "session_id": "opencode:ses_0ceeb3c62ffexXqKMW73llKUYa",
+          "agent": "general",
+          "started_at": "2026-07-05T06:57:03.414Z",
+          "status": "running",
+          "updated_at": "2026-07-05T07:03:21.180Z"
+        },
+        "final-wave:f1": {
+          "task_key": "final-wave:f1",
+          "task_label": "F1",
+          "task_title": "Plan compliance audit — verify all 7 todos implemented, all references checked, all acceptance criteria met",
+          "session_id": "opencode:ses_0ceef07efffe1RG3d86DWWenHP",
+          "agent": "Sisyphus-Junior",
+          "category": "quick",
+          "started_at": "2026-07-05T07:36:46.621Z",
+          "status": "running",
+          "updated_at": "2026-07-05T07:36:46.791Z"
+        }
+      },
+      "updated_at": "2026-07-05T07:36:46.791Z"
+    }
+  },
+  "session_ids": [
+    "codex:opencode-main",
+    "opencode:ses_0cef05ac4ffe6w4BtDdW7Kx8Za"
+  ],
+  "session_origins": {},
+  "task_sessions": {
+    "todo:1": {
+      "task_key": "todo:1",
+      "task_label": "1",
+      "task_title": "Plugin scaffold + hook I/O verification",
+      "session_id": "opencode:ses_0ceeb3c62ffexXqKMW73llKUYa",
+      "agent": "general",
+      "started_at": "2026-07-05T06:57:03.414Z",
+      "status": "running",
+      "updated_at": "2026-07-05T07:03:21.180Z"
+    },
+    "final-wave:f1": {
+      "task_key": "final-wave:f1",
+      "task_label": "F1",
+      "task_title": "Plan compliance audit — verify all 7 todos implemented, all references checked, all acceptance criteria met",
+      "session_id": "opencode:ses_0ceef07efffe1RG3d86DWWenHP",
+      "agent": "Sisyphus-Junior",
+      "category": "quick",
+      "started_at": "2026-07-05T07:36:46.621Z",
+      "status": "running",
+      "updated_at": "2026-07-05T07:36:46.791Z"
+    }
+  },
+  "active_plan": ".omo/plans/smart-undo-plugin.md",
+  "plan_name": "smart-undo-plugin",
+  "status": "active",
+  "agent": "atlas",
+  "worktree_path": null,
+  "updated_at": "2026-07-05T07:36:46.791Z"
+}

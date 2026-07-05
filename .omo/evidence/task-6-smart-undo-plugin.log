@@ -1,0 +1,80 @@
+# Task 6: Smart Undo Plugin Configuration Verification
+# Date: 2025-07-05
+# Project: /Users/happyqq/Programming/opencode-smart-undo
+
+## 1. opencode.json Configuration
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugin": ["./plugins/smart-undo"],
+  "command": {
+    "smart-undo": {
+      "template": "The /smart-undo command was executed. The undo result is shown in the previous message. Respond with a brief one-line acknowledgment only.",
+      "description": "Reverse opencode's edits, preserving your manual modifications"
+    }
+  }
+}
+```
+
+## 2. Plugin Load Verification
+
+### opencode debug info output:
+plugins:
+- file:///Users/happyqq/Programming/opencode-smart-undo/plugins/smart-undo
+- file:///Users/happyqq/Programming/opencode-smart-undo/.opencode/plugin/smart-undo.ts
+
+### opencode debug config --pure (plugin section):
+"plugin": [
+  "opencode-rate-limit-fallback",
+  "@mohak34/opencode-notifier@latest",
+  "opencode-openai-codex-auth@latest",
+  "opencode-antigravity-auth@latest",
+  "opencode-system-prompt-logger",
+  "opencode-add-dir",
+  "opencode-kimi-full",
+  "oh-my-openagent",
+  "file:///Users/happyqq/Programming/opencode-smart-undo/plugins/smart-undo"
+]
+
+Plugin loads without errors.
+
+## 3. Command Registry Verification
+
+### opencode debug config --pure (command section):
+"command": {
+  "smart-undo": {
+    "template": "The /smart-undo command was executed. The undo result is shown in the previous message. Respond with a brief one-line acknowledgment only.",
+    "description": "Reverse opencode's edits, preserving your manual modifications"
+  }
+}
+
+The /smart-undo command is recognized in the opencode command registry.
+
+## 4. Plugin Options Format Verification
+
+Tested with tuple format including options:
+```json
+"plugin": [["./plugins/smart-undo", { "retentionDays": 3 }]]
+```
+
+### opencode debug config --pure output with options:
+[
+  "file:///Users/happyqq/Programming/opencode-smart-undo/plugins/smart-undo",
+  {
+    "retentionDays": 3
+  }
+]
+
+Config parsing accepts plugin options. The retentionDays option would be passed to the plugin's server function.
+
+## 5. Key Findings
+
+- The config key is `command` (singular), not `commands` (plural), matching the ConfigCommandV1.Info schema
+- The plugin path `"./plugins/smart-undo"` resolves correctly via package exports (`./server` -> `./dist/index.js`)
+- Both simple string format and tuple-with-options format are accepted by the config parser
+- The plugin is loaded from both opencode.json and .opencode/plugin/smart-undo.ts (duplicate but harmless)
+
+## 6. Files Modified
+
+- `/Users/happyqq/Programming/opencode-smart-undo/opencode.json` (created)

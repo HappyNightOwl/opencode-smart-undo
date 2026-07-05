@@ -1,0 +1,14 @@
+Task: Create e2e test for smart-undo plugin
+File: plugins/smart-undo/test/e2e.test.ts
+Date: 2026-07-05
+
+Results:
+- bun test test/e2e.test.ts: 4 pass, 0 fail
+- bun test (all 55 tests): 55 pass, 0 fail
+- bunx tsc --noEmit: clean (no errors)
+
+Test scenarios:
+  Scenario A: write + edit + user-modify different region → preserves user change
+  Scenario B: apply_patch without user mod → restored
+  Scenario C: apply_patch with user mod → skipped
+  Scenario D: missing file → skipped
