@@ -1,0 +1,10 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugin": ["./plugins/smart-undo"],
+  "command": {
+    "smart-undo": {
+      "template": "The /smart-undo command was executed. The undo result is shown in the previous message. Respond with a brief one-line acknowledgment only.",
+      "description": "Reverse opencode's edits, preserving your manual modifications"
+    }
+  }
+}
