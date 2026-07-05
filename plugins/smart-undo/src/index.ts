@@ -1,6 +1,7 @@
 import type { PluginModule, Hooks, PluginOptions } from "@opencode-ai/plugin"
 import { createStateStore, type StateStoreOptions } from "./state"
 import { createTrackingHooks } from "./tracking"
+import { reverseOps } from "./undo"
 
 function parseStateStoreOptions(options: PluginOptions | undefined): StateStoreOptions {
   if (!options) {
@@ -31,10 +32,17 @@ const plugin: PluginModule = {
         if (input.command !== "smart-undo") {
           return
         }
+
+        const maxFileSize = typeof options?.maxFileSize === "number" ? options.maxFileSize : undefined
+        const result = await reverseOps(state, input.sessionID, maxFileSize)
+
         output.parts.length = 0
         output.parts.push({
+          id: input.sessionID,
+          sessionID: input.sessionID,
+          messageID: input.sessionID,
           type: "text",
-          text: "smart-undo not implemented yet",
+          text: result.summary,
         })
       },
     }
